@@ -3,7 +3,7 @@ Contributors: vincentbitter
 Tags: soccer, teams, matches, Sportlink, KNVB
 Requires at least: 6.8
 Tested up to: 6.8
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 Requires PHP: 7.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -14,14 +14,14 @@ Automatically import Sportlink data into the Football Club Manager WordPress plu
 
 This plugin bridges the gap between Sportlink and [Football Club Manager](https://wordpress.org/plugins/football-club-manager/), enabling seamless synchronization of teams, players, and matches directly into your WordPress site.
 
-It automatically imports KNVB data from Sportlink, updates team rosters and player profiles, downloads player photos, and (soon) syncs match schedules and league standings.
+It automatically imports KNVB data from Sportlink, updates team rosters and player profiles, downloads player photos, and syncs matches and league standings.
 
 == Features ==
 
 * Automatic import of KNVB data from Sportlink
 * Update team rosters and player profiles
 * Download player photos from Sportlink (smart detection prevents overwriting manually uploaded images)
-* Sync match schedules and results (coming soon!)
+* Sync match schedules and results
 * Import league standings (coming soon!)
 * Manual import to apply changes faster and test the integration
 * Easy integration with Football Club Manager
