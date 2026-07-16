@@ -19,9 +19,7 @@ class FCMSL_Player_Importer extends FCMSL_Importer
 
     public function import()
     {
-        add_filter('fcmanager_skip_meta_box_save', '__return_true');
         $report = parent::import();
-        remove_filter('fcmanager_skip_meta_box_save', '__return_true');
         return $report;
     }
 
@@ -139,15 +137,6 @@ class FCMSL_Player_Importer extends FCMSL_Importer
         }
 
         return $dirty;
-    }
-
-    private function update_metadata_if_needed($post_id, $meta_data, $key, $new_value)
-    {
-        if ((!isset($meta_data[$key]) && $new_value) || (isset($meta_data[$key]) && $meta_data[$key][0] != $new_value)) {
-            update_post_meta($post_id, $key, $new_value);
-            return true;
-        }
-        return false;
     }
 
     /**
