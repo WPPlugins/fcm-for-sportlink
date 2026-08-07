@@ -90,17 +90,11 @@ class FCMSL_Match_Importer extends FCMSL_Importer
         $meta_data = get_post_meta($post->ID);
         $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_date', $entity->date()) || $dirty;
         $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_starttime', $entity->aanvangstijd) || $dirty;
-        if ($entity->team() > 0 && array_key_exists($entity->team(), $this->_team_id_by_code))
+        if (array_key_exists($entity->team(), $this->_team_id_by_code))
             $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_team', $this->_team_id_by_code[$entity->team()]) || $dirty;
         $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_opponent', $entity->opponent()) || $dirty;
         $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_away', $entity->isAway()) || $dirty;
         $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_referee', $this->get_or_create_referee_id($entity->referee())) || $dirty;
-
-        $team_id = $this->_team_id_by_code[$entity->team()];
-        if ($team_id != $meta_data['_fcmanager_match_team'][0]) {
-            update_post_meta($post->ID, '_fcmanager_match_team', $team_id);
-            $dirty = true;
-        }
 
         return $dirty;
     }
@@ -140,7 +134,13 @@ class FCMSL_Match_Importer extends FCMSL_Importer
      */
     protected function handle_obsolete_post($post)
     {
-        // Never delete matches, as they appear in the match results if canceled.
+        $matchcode = get_post_meta($post->ID, '_fcmanager_match_external_id', true);
+
+        if ($matchcode) {
+            // Only delete planned matches, as played matches will appear in the results import.
+            if (get_post_meta($post->ID, '_fcmanager_match_date', true) > wp_date('Y-m-d'))
+                return wp_trash_post($post->ID, false);
+        }
     }
 
     /**
