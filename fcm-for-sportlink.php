@@ -3,7 +3,7 @@
  * Plugin Name: Football Club Manager for Sportlink
  * Plugin URI: https://github.com/vincentbitter/fcm-for-sportlink
  * Description: Import data from Sportlink to Football Club Manager.
- * Version: 0.15.0
+ * Version: 0.16.0
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * Author: Vincent Bitter
@@ -11,7 +11,6 @@
  * License: GPLv3
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: fcm-for-sportlink
- * Domain Path: /languages
  * Requires Plugins: football-club-manager
  */
 
@@ -19,7 +18,7 @@ if (! defined('ABSPATH')) {
     exit; // Exit if accessed directly.
 }
 
-define('FCMSL_VERSION', '0.15.0');
+define('FCMSL_VERSION', '0.16.0');
 
 require_once('includes/cron/class-import-cron.php');
 
@@ -39,7 +38,6 @@ function fcmsl_register_administration_menu()
         'manage_options',
         'fcm-for-sportlink',
         'fcmsl_page_sportlink',
-        8
     );
 }
 
@@ -68,7 +66,7 @@ function fcmsl_admin_menu()
     fcmsl_register_administration_menu();
 }
 
-add_action('admin_menu', 'fcmsl_admin_menu', 20);
+add_action('fcmanager_admin_menu_extra', 'fcmsl_admin_menu', 10);
 
 
 // Show settings link on plugins page
